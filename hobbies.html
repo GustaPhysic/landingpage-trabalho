@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hobbies</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #1a2a3a 100%);
+            font-family: 'Poppins', sans-serif;
+            color: #cccccc;
+        }
+
+        .navbar {
+            background: #000000;
+            border-bottom: 2px solid #4a90e2;
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .navbar ul {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            list-style: none;
+            flex-wrap: wrap;
+            margin: 0;
+            padding: 0;
+            flex: 1;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #ffffff;
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            color: #4a90e2;
+            border-bottom: 2px solid #4a90e2;
+        }
+
+        .botao-sair {
+            background: #1a1a1a;
+            color: #ffffff;
+            border: 1px solid #4a90e2;
+            padding: 8px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .botao-sair:hover {
+            background: #4a90e2;
+            color: #000000;
+            border-color: #4a90e2;
+        }
+
+        /* CONTEÚDO PRINCIPAL */
+        .hobbies-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 55px;
+            margin-bottom: 20px;
+            font-family: 'Cinzel', serif;
+            color: #ffffff;
+            text-shadow: 2px 2px 0px #4a90e2;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #4a90e2;
+            margin-bottom: 50px;
+            font-style: italic;
+            font-size: 16px;
+            letter-spacing: 2px;
+        }
+
+        /* GRID DE CARDS */
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .hobby-card {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-10px);
+            border-color: #4a90e2;
+            box-shadow: 0 15px 35px rgba(74, 144, 226, 0.2);
+        }
+
+        .card-titulo {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #4a90e2;
+        }
+
+        .card-titulo h3 {
+            color: #ffffff;
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            letter-spacing: 2px;
+        }
+
+        /* ÁREA DAS DUAS IMAGENS */
+        .imagens-duplas {
+            display: flex;
+            gap: 5px;
+            padding: 5px;
+            background: #0a0a0a;
+        }
+
+        .imagem-item {
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .imagem-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            display: block;
+        }
+
+        .hobby-card:hover .imagem-item img {
+            transform: scale(1.05);
+        }
+
+        .card-descricao {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card-descricao p {
+            color: #bbbbbb;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .card-descricao .nome-anime {
+            color: #4a90e2;
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        /* SESSÃO DE TEXTOS */
+        .intro-texto {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            text-align: center;
+            border: 1px solid #2a2a2a;
+        }
+
+        .intro-texto p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #dddddd;
+        }
+
+        .intro-texto .destaque {
+            color: #4a90e2;
+            font-weight: bold;
+        }
+
+        .pequeno-texto {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 13px;
+            color: #666666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="hobbies.html">Hobbies</a></li>
+            <li><a href="sobremim.html">Sobre Mim</a></li>
+            <li><a href="contato.html">Contato</a></li>
+        </ul>
+        <button class="botao-sair" onclick="logout()">Sair</button>
+    </nav>
+
+    <div class="hobbies-container">
+        <h1>⚡ MEUS HOBBIES ⚡</h1>
+        <div class="subtitle">「 Animes & Games que me inspiram 」</div>
+
+        <!-- TEXTO DE INTRODUÇÃO -->
+        <div class="intro-texto">
+            <p>
+                Sou apaixonado por <strong class="destaque">animes</strong> e <strong class="destaque">games</strong>. 
+                Histórias sombrias, reviravoltas e desafios estratégicos me fascinam. 
+                Aqui estão alguns dos meus favoritos:
+            </p>
+        </div>
+
+        <!-- GRID DE CARDS COM DUAS IMAGENS CADA -->
+        <div class="hobbies-grid">
+            
+            <!-- CARD DEATH NOTE -->
+            <div class="hobby-card">
+                <div class="card-titulo">
+                    <h3>📓 DEATH NOTE</h3>
+                </div>
+                <div class="imagens-duplas">
+                    <div class="imagem-item">
+                        <img src="\img\L.jpg" alt="Death Note 1">
+                    </div>
+                    <div class="imagem-item">
+                        <img src="\img\kira.jpg" alt="Death Note 2">
+                    </div>
+                </div>
+                <div class="card-descricao">
+                    <p>Obra-prima do suspense psicológico. A batalha entre Kira e L é simplesmente genial.</p>
+                    <span class="nome-anime">⭐ Um dos meus animes favorito ⭐</span>
+                </div>
+            </div>
+
+            <!-- CARD ATTACK ON TITAN -->
+            <div class="hobby-card">
+                <div class="card-titulo">
+                    <h3>⚔️ ATTACK ON TITAN</h3>
+                </div>
+                <div class="imagens-duplas">
+                    <div class="imagem-item">
+                        <img src="\img\aot.jpg" alt="AOT 1">
+                    </div>
+                    <div class="imagem-item">
+                        <img src="\img\eren.jpg" alt="AOT 2">
+                    </div>
+                </div>
+                <div class="card-descricao">
+                    <p>Epico, sombrio e cheio de reviravoltas. A luta pela liberdade nunca foi tão intensa.</p>
+                    <span class="nome-anime">🔥 Levi sola zoro 🔥</span>
+                </div>
+            </div>
+
+            <!-- CARD CODE GEASS -->
+            <div class="hobby-card">
+                <div class="card-titulo">
+                    <h3>👑 CODE GEASS</h3>
+                </div>
+                <div class="imagens-duplas">
+                    <div class="imagem-item">
+                        <img src="\img\CodeGeass1.jpg" alt="Code Geass 1">
+                    </div>
+                    <div class="imagem-item">
+                        <img src="\img\CodeGeass2.jpg" alt="Code Geass 2">
+                    </div>
+                </div>
+                <div class="card-descricao">
+                    <p>Estratégia, poder e um final perfeito. Lelouch é um dos melhores protagonistas.</p>
+                    <span class="nome-anime">♟️ Xadrez mental ♟️</span>
+                </div>
+            </div>
+
+            <!-- CARD GAMES - RPG -->
+            <div class="hobby-card">
+                <div class="card-titulo">
+                    <h3>🎮 JOGOS & ESTRATÉGIA</h3>
+                </div>
+                <div class="imagens-duplas">
+                    <div class="imagem-item">
+                        <img src="\img\Minecraft.jpg" alt="Game 1">
+                    </div>
+                    <div class="imagem-item">
+                        <img src="\img\Gus_brawlstars.jpg" alt="Game 2">
+                    </div>
+                </div>
+                <div class="card-descricao">
+                    <p>Minecraft e Brawl Stars</p>
+                    <span class="nome-anime">🎯 Desafio constante 🎯</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="pequeno-texto">
+            「 E esses são meus hobbies principais! 」
+        </div>
+    </div>
+
+    <script src="home.js"></script>
+</body>
+</html>

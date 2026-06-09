@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Death Note | Sobre Mim</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #1a2a3a 100%);
+            font-family: 'Poppins', sans-serif;
+            color: #cccccc;
+        }
+
+        .navbar {
+            background: #000000;
+            border-bottom: 2px solid #4a90e2;
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .navbar ul {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            list-style: none;
+            flex-wrap: wrap;
+            margin: 0;
+            padding: 0;
+            flex: 1;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #ffffff;
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            color: #4a90e2;
+            border-bottom: 2px solid #4a90e2;
+        }
+
+        .botao-sair {
+            background: #1a1a1a;
+            color: #ffffff;
+            border: 1px solid #4a90e2;
+            padding: 8px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .botao-sair:hover {
+            background: #4a90e2;
+            color: #000000;
+            border-color: #4a90e2;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 40px 0 10px;
+            font-size: 55px;
+            font-family: 'Cinzel', serif;
+            color: #ffffff;
+            text-shadow: 2px 2px 0px #4a90e2;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #4a90e2;
+            margin-bottom: 40px;
+            font-style: italic;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        .about-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            padding: 25px;
+            width: 280px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: #4a90e2;
+            box-shadow: 0 15px 35px rgba(74, 144, 226, 0.2);
+        }
+
+        .avatar {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #4a90e2;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .card:hover .avatar {
+            transform: scale(1.02);
+            border-color: #ffffff;
+        }
+
+        .nome {
+            font-size: 22px;
+            color: #ffffff;
+            margin-bottom: 8px;
+            font-family: 'Cinzel', serif;
+        }
+
+        .cargo {
+            font-size: 12px;
+            color: #4a90e2;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .desc {
+            font-size: 13px;
+            color: #999999;
+            line-height: 1.5;
+        }
+
+        .curiosidade-item {
+            font-size: 13px;
+            color: #bbbbbb;
+            line-height: 1.6;
+            text-align: left;
+            margin-top: 10px;
+            padding: 8px;
+            background: rgba(74, 144, 226, 0.1);
+            border-radius: 6px;
+        }
+
+        .curiosidade-item strong {
+            color: #4a90e2;
+        }
+
+        .death-warning {
+            text-align: center;
+            margin: 40px auto;
+            font-size: 12px;
+            color: #444444;
+            border-top: 1px solid #222222;
+            padding-top: 20px;
+            max-width: 600px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="hobbies.html">Hobbies</a></li>
+            <li><a href="sobremim.html">Sobre Mim</a></li>
+            <li><a href="contato.html">Contato</a></li>
+        </ul>
+        <button class="botao-sair" onclick="logout()">Sair</button>
+    </nav>
+
+    <h1>SOBRE MIM</h1>
+    <div class="subtitle">Quem é Gustavo Rodrigues Santos?</div>
+
+    <div class="about-container">
+        
+        <!-- CARD PRINCIPAL - VOCÊ -->
+        <div class="card">
+            <img src="\img\eu.jpg" alt="Gustavo Rodrigues" class="avatar">
+            <div class="nome">Gustavo Rodrigues Santos</div>
+            <div class="cargo">Estudante Técnico em Informática</div>
+            <div class="desc">"Com a conclusão do curso técnico pretendo seguir a carreira na T.I e ser um programador versátil, e também estudar psicologia ou Engenharia(estou em dúvida de qual)"</div>
+        </div>
+
+        <!-- CARD - FORMAÇÃO -->
+        <div class="card">
+            <img src="https://placehold.co/400x400/1a1a1a/4a90e2?text=Forma%C3%A7%C3%A3o" alt="Formação" class="avatar">
+            <div class="nome">Minha Jornada</div>
+            <div class="cargo">Formação & Experiência</div>
+            <div class="desc">Estudante do 3º ano do Ensino Médio. Técnico em Informática pelo Senac</div>
+        </div>
+
+        <!-- CARD - HABILIDADES -->
+        <div class="card">
+            <img src="https://placehold.co/400x400/1a1a1a/4a90e2?text=Skills" alt="Habilidades" class="avatar">
+            <div class="nome">Habilidades</div>
+            <div class="cargo">Tecnologias</div>
+            <div class="desc">JavaScript, Python, HTML, CSS, Redes de computadores, banco de dados.</div>
+        </div>
+
+        <!-- CARD - CURIOSIDADES (COM SUAS CONQUISTAS) -->
+        <div class="card">
+            <img src="https://placehold.co/400x400/1a1a1a/4a90e2?text=Curiosidades" alt="Curiosidades" class="avatar">
+            <div class="nome">🏆 Curiosidades</div>
+            <div class="cargo">Minhas Conquistas</div>
+            <div class="curiosidade-item">
+                <strong>🏃‍♂️ Maratona:</strong> Ganhei uma meia maratona!
+            </div>
+            <div class="curiosidade-item">
+                <strong>📚 Destaque escolar:</strong> Já fui Top 3 da minha cidade nas provas diagnósticas quando estava no ensino fundamental.
+            </div>
+        </div>
+    </div>
+
+    <div class="death-warning">
+        ⚠️ "O mundo só pertence àqueles que têm coragem de mudá-lo." ⚠️
+    </div>
+
+    <script src="home.js"></script>
+</body>
+</html>

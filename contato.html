@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Death Note | Contato</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #1a2a3a 100%);
+            font-family: 'Poppins', sans-serif;
+            color: #cccccc;
+        }
+
+        .navbar {
+            background: #000000;
+            border-bottom: 2px solid #4a90e2;
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .navbar ul {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            list-style: none;
+            flex-wrap: wrap;
+            margin: 0;
+            padding: 0;
+            flex: 1;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #ffffff;
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            color: #4a90e2;
+            border-bottom: 2px solid #4a90e2;
+        }
+
+        .botao-sair {
+            background: #1a1a1a;
+            color: #ffffff;
+            border: 1px solid #4a90e2;
+            padding: 8px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .botao-sair:hover {
+            background: #4a90e2;
+            color: #000000;
+            border-color: #4a90e2;
+        }
+
+        /* CONTEÚDO PRINCIPAL - DUAS COLUNAS */
+        .contato-wrapper {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+        }
+
+        /* COLUNA DO FORMULÁRIO */
+        .form-coluna {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid #2a2a2a;
+            transition: 0.3s;
+        }
+
+        .form-coluna:hover {
+            border-color: #4a90e2;
+            box-shadow: 0 0 20px rgba(74, 144, 226, 0.1);
+        }
+
+        .form-coluna h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 28px;
+            font-family: 'Cinzel', serif;
+            color: #ffffff;
+            text-shadow: 1px 1px 0px #4a90e2;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        input, textarea {
+            background: #1a1a1a;
+            border: 1px solid #333333;
+            padding: 14px 18px;
+            border-radius: 8px;
+            font-size: 16px;
+            color: #e0e0e0;
+            font-family: 'Poppins', monospace;
+            resize: vertical;
+            transition: 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #4a90e2;
+            box-shadow: 0 0 8px rgba(74, 144, 226, 0.3);
+        }
+
+        ::placeholder {
+            color: #555555;
+        }
+
+        button[type="submit"] {
+            background: #1a1a1a;
+            color: #ffffff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid #333333;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-family: 'Cinzel', serif;
+        }
+
+        button[type="submit"]:hover {
+            background: #4a90e2;
+            color: #ffffff;
+            border-color: #4a90e2;
+            transform: scale(1.02);
+        }
+
+        /* COLUNA DAS REDES SOCIAIS */
+        .social-coluna {
+            flex: 1;
+            min-width: 280px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid #2a2a2a;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .social-coluna:hover {
+            border-color: #4a90e2;
+            box-shadow: 0 0 20px rgba(74, 144, 226, 0.1);
+        }
+
+        .social-coluna h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+            font-family: 'Cinzel', serif;
+            color: #ffffff;
+            text-shadow: 1px 1px 0px #4a90e2;
+        }
+
+        /* REDES SOCIAIS COM ÍCONES FONTAWESOME */
+        .social-media {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .social-media a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 70px;
+            height: 70px;
+            background: #111111;
+            border-radius: 50%;
+            border: 1px solid #2a2a2a;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-media a i {
+            font-size: 36px;
+            color: #ffffff;
+            transition: 0.3s;
+        }
+
+        .social-media a:hover {
+            border-color: #4a90e2;
+            transform: translateY(-5px);
+            background: #1a1a1a;
+        }
+
+        .social-media a:hover i {
+            color: #4a90e2;
+        }
+
+        .info-redes {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #666666;
+            font-style: italic;
+        }
+
+        /* USUÁRIOS DAS REDES (TEXTO ABAIXO) */
+        .usuarios-redes {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #2a2a2a;
+        }
+
+        .usuarios-redes p {
+            font-size: 13px;
+            color: #888888;
+            margin: 8px 0;
+        }
+
+        .usuarios-redes span {
+            color: #4a90e2;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="hobbies.html">Hobbies</a></li>
+            <li><a href="sobremim.html">Sobre Mim</a></li>
+            <li><a href="contato.html">Contato</a></li>
+        </ul>
+        <button class="botao-sair" onclick="logout()">Sair</button>
+    </nav>
+
+    <div class="contato-wrapper">
+        
+        <!-- COLUNA ESQUERDA: FORMULÁRIO -->
+        <div class="form-coluna">
+            <h2>✉️ ENVIE UMA MENSAGEM</h2>
+            <form action="https://sheetdb.io/api/v1/h1029vq35bwun" method="post">
+                <input type="email" name="data[email]" placeholder="Seu melhor e-mail" required>
+                <textarea name="data[mensagem]" cols="40" rows="5" placeholder="Escreva sua mensagem aqui..."></textarea>
+                <button type="submit">ENVIAR MENSAGEM</button>
+            </form>
+        </div>
+
+        <!-- COLUNA DIREITA: REDES SOCIAIS -->
+        <div class="social-coluna">
+            <h2>🌐 MINHAS REDES</h2>
+            
+            <!-- ÍCONES CLICÁVEIS -->
+            <div class="social-media">
+                <a href="https://github.com/GustaPhysic" target="_blank" aria-label="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/gustavo-r-3583713b3/" target="_blank" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://www.instagram.com/gus_lwzx/" target="_blank" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+
+            <!-- USUÁRIOS PARA REFERÊNCIA -->
+            <div class="usuarios-redes">
+                <p>📌 <span>GitHub:</span> /GustaPhysic</p>
+                <p>📌 <span>LinkedIn:</span> /in/gustavo-r-3583713b3/</p>
+                <p>📌 <span>Instagram:</span> @gus_lwzx</p>
+            </div>
+
+            <div class="info-redes">
+                💡 Clique nos ícones para me seguir nas redes!
+            </div>
+        </div>
+    </div>
+
+    <script src="home.js"></script>
+</body>
+</html>

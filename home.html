@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <title>Death Note | Gustavo Rodrigues</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0a0a0a;
+            font-family: 'Poppins', sans-serif;
+            color: #cccccc;
+        }
+
+        .navbar {
+            background: #000000;
+            border-bottom: 2px solid #4a90e2;
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .navbar ul {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            list-style: none;
+            flex-wrap: wrap;
+            margin: 0;
+            padding: 0;
+            flex: 1;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #ffffff;
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            padding: 5px 15px;
+        }
+
+        .navbar a:hover {
+            color: #4a90e2;
+            border-bottom: 2px solid #4a90e2;
+        }
+
+        .botao-sair {
+            background: #1a1a1a;
+            color: #ffffff;
+            border: 1px solid #4a90e2;
+            padding: 8px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .botao-sair:hover {
+            background: #4a90e2;
+            color: #000000;
+            border-color: #4a90e2;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 50px;
+            background: #111111;
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            font-size: 45px;
+            margin-bottom: 30px;
+            font-family: 'Cinzel', serif;
+            color: #ffffff;
+            text-shadow: 2px 2px 0px #4a90e2;
+        }
+
+        .destaque {
+            color: #4a90e2;
+            font-weight: bold;
+        }
+
+        /* FOTO */
+        .foto-perfil {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .foto-perfil img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #4a90e2;
+            box-shadow: 0 0 20px rgba(74, 144, 226, 0.3);
+            transition: 0.3s;
+        }
+
+        .foto-perfil img:hover {
+            transform: scale(1.02);
+            border-color: #ffffff;
+        }
+
+        .sobre-mim {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .sobre-mim h2 {
+            font-size: 28px;
+            color: #4a90e2;
+            margin-bottom: 20px;
+            font-family: 'Cinzel', serif;
+            display: inline-block;
+            border-bottom: 2px solid #4a90e2;
+            padding-bottom: 8px;
+        }
+
+        .sobre-mim p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #bbbbbb;
+            margin-bottom: 15px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .quote {
+            margin-top: 30px;
+            font-style: italic;
+            color: #666666;
+            font-size: 13px;
+            border-top: 1px solid #222222;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="hobbies.html">Hobbies</a></li>
+            <li><a href="sobremim.html">Sobre Mim</a></li>
+            <li><a href="contato.html">Contato</a></li>
+        </ul>
+        <button class="botao-sair" onclick="logout()">Sair</button>
+    </nav>
+
+    <div class="container">
+        
+        <!-- FOTO DE PERFIL -->
+        <div class="foto-perfil">
+            <img src="gustavo.jpg" alt="Gustavo Rodrigues">
+        </div>
+
+        <h1>GUSTAVO <span class="destaque">RODRIGUES</span></h1>
+        
+        <div class="sobre-mim">
+            <h2>📖 Sobre mim</h2>
+            <p>
+                Olá pessoal, eu me chamo <strong class="destaque">Gustavo Rodrigues Santos</strong>, sou um estudante do 3º ano do ensino médio 
+                e faço curso de <strong class="destaque">Técnico de Informática</strong> na Instituição Senac também.
+            </p>
+        </div>
+
+        <div class="quote">"A tecnologia mexe com a mente. E eu mexo com a tecnologia."</div>
+    </div>
+
+    <script src="home.js"></script>
+</body>
+</html>
